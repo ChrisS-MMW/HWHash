@@ -1,0 +1,7 @@
+# Ensure Autopilot script is installed
+if (-not (Get-Command Get-WindowsAutoPilotInfo.ps1 -ErrorAction SilentlyContinue)) {
+    Install-Script Get-WindowsAutoPilotInfo -Force
+}
+
+# Run with parameters
+Get-WindowsAutoPilotInfo.ps1 -Online -Assign -GroupTag "AutoPilot-NonAdmin"
